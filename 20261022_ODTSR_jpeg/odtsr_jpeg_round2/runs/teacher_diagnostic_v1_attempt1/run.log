@@ -1,0 +1,72 @@
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/concurrent/futures/process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/diagnose_teacher.py", line 287, in audit_source
+    assert result and abs(result['interp_lpips']-incumbent['interp_lpips'])<2e-7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/diagnose_teacher.py", line 331, in main
+    results.append(future.result())
+                   ^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/diagnose_teacher.py", line 342, in <module>
+    main()
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/diagnose_teacher.py", line 327, in main
+    with cf.ProcessPoolExecutor(max_workers=args.workers,mp_context=mp.get_context('spawn'),initializer=init_worker) as pool:
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/concurrent/futures/_base.py", line 647, in __exit__
+    self.shutdown(wait=True)
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/concurrent/futures/process.py", line 851, in shutdown
+    self._executor_manager_thread.join()
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+SOURCE_DONE 0433 seconds=33.2
+SOURCE_DONE 0655 seconds=31.6

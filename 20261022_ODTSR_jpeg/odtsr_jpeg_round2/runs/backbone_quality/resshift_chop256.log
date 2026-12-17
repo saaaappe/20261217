@@ -1,0 +1,49 @@
+Chopping size/stride: 256/224
+Building the diffusion model with length: 4...
+No module 'xformers'. Proceeding without it.
+/home/xjy/anaconda3/envs/torch200/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3483.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 80 images in /mnt/hdd0/xjy/odtsr_jpeg_round2/runs/backbone_quality/resshift/generation/inputs
+Traceback (most recent call last):
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/generate_quality_backbone.py", line 109, in <module>
+    main()
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/generate_quality_backbone.py", line 105, in main
+    generate(args.backbone, rows[:args.limit], folder, dest)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/scripts/generate_quality_backbone.py", line 74, in generate
+    runpy.run_path(command[0], run_name="__main__")
+  File "/home/xjy/anaconda3/envs/torch200/lib/python3.9/runpy.py", line 268, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/xjy/anaconda3/envs/torch200/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/xjy/anaconda3/envs/torch200/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "inference_resshift.py", line 206, in <module>
+    main()
+  File "inference_resshift.py", line 197, in main
+    resshift_sampler.inference(
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/sampler.py", line 325, in inference
+    results = _process_per_image(
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/sampler.py", line 247, in _process_per_image
+    im_sr_pch = self.sample_func(
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/sampler.py", line 195, in sample_func
+    results = self.base_diffusion.p_sample_loop(
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/models/gaussian_diffusion.py", line 400, in p_sample_loop
+    for sample in self.p_sample_loop_progressive(
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/models/gaussian_diffusion.py", line 442, in p_sample_loop_progressive
+    z_y = self.encode_first_stage(y, first_stage_model, up_sample=True)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/models/gaussian_diffusion.py", line 511, in encode_first_stage
+    z_y = first_stage_model.encode(y)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/ldm/models/autoencoder.py", line 42, in encode
+    h = self.encoder(x)
+  File "/home/xjy/anaconda3/envs/torch200/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/ldm/modules/diffusionmodules/model.py", line 540, in forward
+    h = self.mid.attn_1(h)
+  File "/home/xjy/anaconda3/envs/torch200/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/ResShift/ldm/modules/diffusionmodules/model.py", line 192, in forward
+    w_ = w_ * (int(c)**(-0.5))
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB (GPU 0; 23.52 GiB total capacity; 10.83 GiB already allocated; 7.06 GiB free; 11.03 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF

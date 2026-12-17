@@ -1,0 +1,41 @@
+{
+  "source_ids": [
+    "0152"
+  ],
+  "target_bpp": [
+    0.4541,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95,
+    1.05,
+    1.1334
+  ],
+  "diagnostic_bpp": [
+    0.4541,
+    0.65,
+    1.1334
+  ],
+  "candidates": [
+    "resshift",
+    "vosr2"
+  ],
+  "jpeg_backend": [
+    "12.3.0",
+    "6.2"
+  ],
+  "hashes": {
+    "scripts/evaluate_diffusion_fallback.py": "b3c2836689cbf4b9a392240bb545d759d2fde78160618c38183765ca03c5ea51",
+    "runs/区域控制器稳定性-第三步/bpp_curve/per_source.csv": "354ee635241bbce64604967031ba860534b47c6f139982c0c4de83b6ca636bfb",
+    "runs/quant_input_ablation_v1/rgb_budget_quant/best.pt": "ab0697a286d193dda565e59cc0725f2ae5f72d29ae7e7d8a5cc89350b6073b7a",
+    "runs/quant_input_ablation_v1/scaler.json": "eab1c136b741002ba5a3de47fc3f77b764f860003ae9d8c67c20a253bb5ad65a",
+    "runs/区域控制器稳定性-第三步/best.pt": "87898c6ec4ac7f66cba9a665c5974da14e6a15532f0798342fa051bde7206e08"
+  },
+  "fusion": "fallback + frozen CNN(II) alpha * (ODTSR - fallback)",
+  "quantization_proxy": "Original bicubic JPEG Q and original frozen scaler",
+  "local_lpips": "Mean spatial AlexNet v0.1 LPIPS in nonoverlapping HR 256x256 cells",
+  "worse_region": "Raw ODTSR spatial LPIPS > raw bicubic spatial LPIPS in the same cell",
+  "jpeg": "Exhaustive Q=1..100, 4:4:4, interpolate per-image at actual byte bpp",
+  "strict_pair": "Both actual bpp errors and pair difference <= 2% of target"
+}

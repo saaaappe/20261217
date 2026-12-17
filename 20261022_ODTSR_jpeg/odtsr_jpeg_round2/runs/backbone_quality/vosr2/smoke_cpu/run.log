@@ -1,0 +1,19 @@
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Loading model from preset/ckpts/VOSR2...
+Inference steps: 1, Seed: 42
+/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/VOSR/preset/ckpts/torch_cache/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/VOSR/preset/ckpts/torch_cache/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/VOSR/preset/ckpts/torch_cache/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Loading weights from preset/ckpts/VOSR2/checkpoints/ema_model.safetensors
+Processing 1 images...
+  0%|          | 0/1 [00:00<?, ?it/s]Output size: 128x96, input size: 32x24
+[Tiled VAE encode]: pixel 96x128 -> latent 12x16, tile=12, overlap=11, grid=1x5
+[Tiled Latent]: latent 12x16, tile=12, overlap=8, grid=1x2
+[Tiled VAE decode]: latent 12x16, tile=12, overlap=11, grid=1x5
+100%|██████████| 1/1 [00:21<00:00, 21.35s/it]100%|██████████| 1/1 [00:21<00:00, 21.35s/it]
+Done!
+CPU smoke produced a valid 128x96 RGB SR image.

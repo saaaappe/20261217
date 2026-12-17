@@ -1,0 +1,1385 @@
+{
+  "source_id": "0578",
+  "target_bpp": 0.4541,
+  "alpha_mean": 0.5639561414718628,
+  "teacher_grid": [
+    [
+      0.5639561414718628,
+      0.6275303602218628,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.4983311414718628,
+      0.4327061414718628,
+      0.48895614147186284,
+      0.5639561414718628
+    ],
+    [
+      0.41395614147186277,
+      0.5639561414718628,
+      0.7139561414718628,
+      0.5639561414718628,
+      0.7139561414718627,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.4889561414718628
+    ],
+    [
+      0.6366123914718628,
+      0.6389561414718627,
+      0.6389561414718627,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.41395614147186277,
+      0.5639561414718628
+    ],
+    [
+      0.6366123914718629,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.5639561414718628,
+      0.41395614147186277,
+      0.6389561414718627,
+      0.5639561414718628,
+      0.35347227050412083
+    ],
+    [
+      0.5639561414718628,
+      0.7139561414718628,
+      0.6389561414718627,
+      0.5639561414718628,
+      0.6389561414718629,
+      0.6389561414718627,
+      0.5639561414718628,
+      0.4889561414718628
+    ]
+  ],
+  "pixel_weights": [
+    [
+      0.02574157868275516,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.024937154348919063
+    ],
+    [
+      0.02574157868275516,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.024937154348919063
+    ],
+    [
+      0.02574157868275516,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.025741578682755166,
+      0.024937154348919063
+    ],
+    [
+      0.025741578682755152,
+      0.02574157868275516,
+      0.02574157868275516,
+      0.02574157868275516,
+      0.02574157868275516,
+      0.02574157868275516,
+      0.02574157868275516,
+      0.024937154348919056
+    ],
+    [
+      0.022523881347410766,
+      0.02252388134741077,
+      0.02252388134741077,
+      0.02252388134741077,
+      0.02252388134741077,
+      0.02252388134741077,
+      0.02252388134741077,
+      0.021820010055304182
+    ]
+  ],
+  "uniform": {
+    "interp_lpips": 0.10427615303866863,
+    "lpips": 0.10471756756305695,
+    "bpp": 0.4556655354449472,
+    "quality": 52,
+    "relative_error": 0.003447556584336483,
+    "bracket": [
+      51,
+      52,
+      0.8007136000000009
+    ],
+    "bracket_bpp": [
+      0.4478098290598291,
+      0.4556655354449472
+    ],
+    "exhaustive": true,
+    "rate_monotonic": true
+  },
+  "teacher": {
+    "interp_lpips": 0.10146065470385365,
+    "lpips": 0.10115262866020203,
+    "bpp": 0.4532302664655606,
+    "quality": 51,
+    "relative_error": 0.0019152907607122237,
+    "bracket": [
+      51,
+      52,
+      0.10811875000000014
+    ],
+    "bracket_bpp": [
+      0.4532302664655606,
+      0.4612745098039216
+    ],
+    "exhaustive": true,
+    "rate_monotonic": true
+  },
+  "trace": [
+    {
+      "cells": [
+        33,
+        31
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10427615303866863,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10499805714731691,
+            "lpips": 0.10504640638828278,
+            "bpp": 0.4532711161387632,
+            "quality": 52,
+            "relative_error": 0.0018253333213759228,
+            "bracket": [
+              52,
+              53,
+              0.17062354463130805
+            ],
+            "bracket_bpp": [
+              0.4532711161387632,
+              0.45812908496732024
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -4.140382481310212e-10
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10340882767637173,
+            "lpips": 0.10442686080932617,
+            "bpp": 0.4578619909502262,
+            "quality": 52,
+            "relative_error": 0.008284498899419124,
+            "bracket": [
+              51,
+              52,
+              0.5201539078156322
+            ],
+            "bracket_bpp": [
+              0.45002199597787834,
+              0.4578619909502262
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10340882767637173,
+            "lpips": 0.10442686080932617,
+            "bpp": 0.4578619909502262,
+            "quality": 52,
+            "relative_error": 0.008284498899419124,
+            "bracket": [
+              51,
+              52,
+              0.5201539078156322
+            ],
+            "bracket_bpp": [
+              0.45002199597787834,
+              0.4578619909502262
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.729819703617409e-10
+        }
+      ]
+    },
+    {
+      "cells": [
+        29,
+        21
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10340882767637173,
+      "accepted": null,
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10340494818196577,
+            "lpips": 0.10242780297994614,
+            "bpp": 0.45063474107591756,
+            "quality": 51,
+            "relative_error": 0.007631048060080265,
+            "bracket": [
+              51,
+              52,
+              0.43830842607313286
+            ],
+            "bracket_bpp": [
+              0.45063474107591756,
+              0.45854072398190043
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10340494818196577,
+            "lpips": 0.10242780297994614,
+            "bpp": 0.45063474107591756,
+            "quality": 51,
+            "relative_error": 0.007631048060080265,
+            "bracket": [
+              51,
+              52,
+              0.43830842607313286
+            ],
+            "bracket_bpp": [
+              0.45063474107591756,
+              0.45854072398190043
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -1.0563885322056876e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.1038025927020696,
+            "lpips": 0.10468859225511551,
+            "bpp": 0.4572083961789844,
+            "quality": 52,
+            "relative_error": 0.006845179870038309,
+            "bracket": [
+              51,
+              52,
+              0.603520641282566
+            ],
+            "bracket_bpp": [
+              0.4493684012066365,
+              0.4572083961789844
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -1.0563885322056876e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        34,
+        11
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10340882767637173,
+      "accepted": null,
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10362367814018983,
+            "lpips": 0.10448858886957169,
+            "bpp": 0.4572209653092006,
+            "quality": 52,
+            "relative_error": 0.006872859082141786,
+            "bracket": [
+              51,
+              52,
+              0.6015980746089058
+            ],
+            "bracket_bpp": [
+              0.4493872549019608,
+              0.4572209653092006
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": 1.9399037931577823e-10
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10357445804048565,
+            "lpips": 0.10263408720493317,
+            "bpp": 0.450732151835093,
+            "quality": 51,
+            "relative_error": 0.0074165341662783164,
+            "bracket": [
+              51,
+              52,
+              0.42396518987341864
+            ],
+            "bracket_bpp": [
+              0.450732151835093,
+              0.45867584213172446
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -5.593554508465104e-10
+        }
+      ]
+    },
+    {
+      "cells": [
+        36,
+        5
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10340882767637173,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10399983584340267,
+            "lpips": 0.10483063012361526,
+            "bpp": 0.45713298139768727,
+            "quality": 52,
+            "relative_error": 0.006679104597417446,
+            "bracket": [
+              51,
+              52,
+              0.6143763483819425
+            ],
+            "bracket_bpp": [
+              0.449267848164907,
+              0.45713298139768727
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": 1.7603352109318848e-10
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10292278324013523,
+            "lpips": 0.1020507887005806,
+            "bpp": 0.4508452740070387,
+            "quality": 51,
+            "relative_error": 0.0071674212573470215,
+            "bracket": [
+              51,
+              52,
+              0.40412953570035204
+            ],
+            "bracket_bpp": [
+              0.4508452740070387,
+              0.4588989441930618
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10292278324013523,
+            "lpips": 0.1020507887005806,
+            "bpp": 0.4508452740070387,
+            "quality": 51,
+            "relative_error": 0.0071674212573470215,
+            "bracket": [
+              51,
+              52,
+              0.40412953570035204
+            ],
+            "bracket_bpp": [
+              0.4508452740070387,
+              0.4588989441930618
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -5.779912104486584e-10
+        }
+      ]
+    },
+    {
+      "cells": [
+        10,
+        22
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10292278324013523,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10332121913716949,
+            "lpips": 0.10237617045640945,
+            "bpp": 0.4502859477124183,
+            "quality": 51,
+            "relative_error": 0.008399146195951756,
+            "bracket": [
+              51,
+              52,
+              0.4646952526799396
+            ],
+            "bracket_bpp": [
+              0.4502859477124183,
+              0.4584935897435897
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -1.3879820626172545e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10273710795252877,
+            "lpips": 0.10203666239976883,
+            "bpp": 0.45126005530417296,
+            "quality": 51,
+            "relative_error": 0.006254007257932274,
+            "bracket": [
+              51,
+              52,
+              0.35235243664717436
+            ],
+            "bracket_bpp": [
+              0.45126005530417296,
+              0.45932001005530415
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10273710795252877,
+            "lpips": 0.10203666239976883,
+            "bpp": 0.45126005530417296,
+            "quality": 51,
+            "relative_error": 0.006254007257932274,
+            "bracket": [
+              51,
+              52,
+              0.35235243664717436
+            ],
+            "bracket_bpp": [
+              0.45126005530417296,
+              0.45932001005530415
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -1.386600723130016e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        8,
+        17
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10273710795252877,
+      "accepted": "a_to_b",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10262522967218665,
+            "lpips": 0.1018480509519577,
+            "bpp": 0.45117207139265963,
+            "quality": 51,
+            "relative_error": 0.006447761742656615,
+            "bracket": [
+              51,
+              52,
+              0.3576905950095978
+            ],
+            "bracket_bpp": [
+              0.45117207139265963,
+              0.4593577174459527
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10262522967218665,
+            "lpips": 0.1018480509519577,
+            "bpp": 0.45117207139265963,
+            "quality": 51,
+            "relative_error": 0.006447761742656615,
+            "bracket": [
+              51,
+              52,
+              0.3576905950095978
+            ],
+            "bracket_bpp": [
+              0.45117207139265963,
+              0.4593577174459527
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.1878354683479984e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.1026480789587149,
+            "lpips": 0.10193796455860138,
+            "bpp": 0.45127890899949724,
+            "quality": 51,
+            "relative_error": 0.006212488439777059,
+            "bracket": [
+              51,
+              52,
+              0.3465009648784262
+            ],
+            "bracket_bpp": [
+              0.45127890899949724,
+              0.45942056309703366
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.1026480789587149,
+            "lpips": 0.10193796455860138,
+            "bpp": 0.45127890899949724,
+            "quality": 51,
+            "relative_error": 0.006212488439777059,
+            "bracket": [
+              51,
+              52,
+              0.3465009648784262
+            ],
+            "bracket_bpp": [
+              0.45127890899949724,
+              0.45942056309703366
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.1979376096936676e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        28,
+        12
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10262522967218665,
+      "accepted": "a_to_b",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10245297072218301,
+            "lpips": 0.10200028121471405,
+            "bpp": 0.4523787078934138,
+            "quality": 51,
+            "relative_error": 0.003790557380722804,
+            "bracket": [
+              51,
+              52,
+              0.21158130552336896
+            ],
+            "bracket_bpp": [
+              0.4523787078934138,
+              0.4605140774258421
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10245297072218301,
+            "lpips": 0.10200028121471405,
+            "bpp": 0.4523787078934138,
+            "quality": 51,
+            "relative_error": 0.003790557380722804,
+            "bracket": [
+              51,
+              52,
+              0.21158130552336896
+            ],
+            "bracket_bpp": [
+              0.4523787078934138,
+              0.4605140774258421
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.9712303728501865e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10312730772641193,
+            "lpips": 0.10205481201410294,
+            "bpp": 0.4502105329311212,
+            "quality": 51,
+            "relative_error": 0.00856522146857262,
+            "bracket": [
+              51,
+              52,
+              0.4840766523269465
+            ],
+            "bracket_bpp": [
+              0.4502105329311212,
+              0.45824534942182
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -2.99693658778466e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        26,
+        37
+      ],
+      "step": 0.15,
+      "incumbent_lpips": 0.10245297072218301,
+      "accepted": null,
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10254291772925192,
+            "lpips": 0.10196946561336517,
+            "bpp": 0.45199849170437406,
+            "quality": 51,
+            "relative_error": 0.004627853546852989,
+            "bracket": [
+              51,
+              52,
+              0.25801851851851937
+            ],
+            "bracket_bpp": [
+              0.45199849170437406,
+              0.46014328808446453
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -3.2582710973727558e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10279025423159116,
+            "lpips": 0.10239675641059875,
+            "bpp": 0.4526143790849673,
+            "quality": 51,
+            "relative_error": 0.0032715721537826064,
+            "bracket": [
+              51,
+              52,
+              0.1822606013878189
+            ],
+            "bracket_bpp": [
+              0.4526143790849673,
+              0.4607654600301659
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -2.5049136098687086e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        36,
+        37
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10245297072218301,
+      "accepted": "a_to_b",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10232454533917894,
+            "lpips": 0.10182938724756241,
+            "bpp": 0.4523410005027652,
+            "quality": 51,
+            "relative_error": 0.0038735950170332356,
+            "bracket": [
+              51,
+              52,
+              0.2178147859922188
+            ],
+            "bracket_bpp": [
+              0.4523410005027652,
+              0.46041666666666664
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10232454533917894,
+            "lpips": 0.10182938724756241,
+            "bpp": 0.4523410005027652,
+            "quality": 51,
+            "relative_error": 0.0038735950170332356,
+            "bracket": [
+              51,
+              52,
+              0.2178147859922188
+            ],
+            "bracket_bpp": [
+              0.4523410005027652,
+              0.46041666666666664
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.9845751425838785e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10244373909601656,
+            "lpips": 0.10198567807674408,
+            "bpp": 0.4524195575666164,
+            "quality": 51,
+            "relative_error": 0.0037005999413865028,
+            "bracket": [
+              51,
+              52,
+              0.20663987635239656
+            ],
+            "bracket_bpp": [
+              0.4524195575666164,
+              0.4605517848164907
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10244373909601656,
+            "lpips": 0.10198567807674408,
+            "bpp": 0.4524195575666164,
+            "quality": 51,
+            "relative_error": 0.0037005999413865028,
+            "bracket": [
+              51,
+              52,
+              0.20663987635239656
+            ],
+            "bracket_bpp": [
+              0.4524195575666164,
+              0.4605517848164907
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -1.6232475363864296e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        15,
+        24
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10232454533917894,
+      "accepted": "a_to_b",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10226338651612085,
+            "lpips": 0.10175648331642151,
+            "bpp": 0.4522875816993464,
+            "quality": 51,
+            "relative_error": 0.0039912316684730135,
+            "bracket": [
+              51,
+              52,
+              0.222267437379577
+            ],
+            "bracket_bpp": [
+              0.4522875816993464,
+              0.460441804927099
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10226338651612085,
+            "lpips": 0.10175648331642151,
+            "bpp": 0.4522875816993464,
+            "quality": 51,
+            "relative_error": 0.0039912316684730135,
+            "bracket": [
+              51,
+              52,
+              0.222267437379577
+            ],
+            "bracket_bpp": [
+              0.4522875816993464,
+              0.460441804927099
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.0427757263519197e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10229436994317707,
+            "lpips": 0.10177169740200043,
+            "bpp": 0.45230957767722474,
+            "quality": 51,
+            "relative_error": 0.003942793047291928,
+            "bracket": [
+              51,
+              52,
+              0.22093214424195512
+            ],
+            "bracket_bpp": [
+              0.45230957767722474,
+              0.4604135243841126
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10229436994317707,
+            "lpips": 0.10177169740200043,
+            "bpp": 0.45230957767722474,
+            "quality": 51,
+            "relative_error": 0.003942793047291928,
+            "bracket": [
+              51,
+              52,
+              0.22093214424195512
+            ],
+            "bracket_bpp": [
+              0.45230957767722474,
+              0.4604135243841126
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -3.15203996237301e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        31,
+        16
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10226338651612085,
+      "accepted": "a_to_b",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10203051340152115,
+            "lpips": 0.10138802975416183,
+            "bpp": 0.45225615887380594,
+            "quality": 51,
+            "relative_error": 0.004060429698731706,
+            "bracket": [
+              51,
+              52,
+              0.22525297504798553
+            ],
+            "bracket_bpp": [
+              0.45225615887380594,
+              0.460441804927099
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10203051340152115,
+            "lpips": 0.10138802975416183,
+            "bpp": 0.45225615887380594,
+            "quality": 51,
+            "relative_error": 0.004060429698731706,
+            "bracket": [
+              51,
+              52,
+              0.22525297504798553
+            ],
+            "bracket_bpp": [
+              0.45225615887380594,
+              0.460441804927099
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -1.920647973996381e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10231610011964343,
+            "lpips": 0.10178638249635696,
+            "bpp": 0.45229072398190046,
+            "quality": 51,
+            "relative_error": 0.0039843118654471444,
+            "bracket": [
+              51,
+              52,
+              0.2231720930232567
+            ],
+            "bracket_bpp": [
+              0.45229072398190046,
+              0.46039781297134236
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -2.1816664030893662e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        34,
+        4
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10203051340152115,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10222327896507988,
+            "lpips": 0.1015206053853035,
+            "bpp": 0.4520267722473605,
+            "quality": 51,
+            "relative_error": 0.004565575319620165,
+            "bracket": [
+              51,
+              52,
+              0.2524039785768945
+            ],
+            "bracket_bpp": [
+              0.4520267722473605,
+              0.46024069884364
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -1.345185185464004e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10186117711366366,
+            "lpips": 0.10129386186599731,
+            "bpp": 0.45243526897938663,
+            "quality": 51,
+            "relative_error": 0.0036660009262571565,
+            "bracket": [
+              51,
+              52,
+              0.20298237547892806
+            ],
+            "bracket_bpp": [
+              0.45243526897938663,
+              0.46063662644544995
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10186117711366366,
+            "lpips": 0.10129386186599731,
+            "bpp": 0.45243526897938663,
+            "quality": 51,
+            "relative_error": 0.0036660009262571565,
+            "bracket": [
+              51,
+              52,
+              0.20298237547892806
+            ],
+            "bracket_bpp": [
+              0.45243526897938663,
+              0.46063662644544995
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.5343305232183866e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        9,
+        8
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10186117711366366,
+      "accepted": null,
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10190912717864627,
+            "lpips": 0.10137608647346497,
+            "bpp": 0.45245726495726496,
+            "quality": 51,
+            "relative_error": 0.003617562305076071,
+            "bracket": [
+              51,
+              52,
+              0.20076190476190564
+            ],
+            "bracket_bpp": [
+              0.45245726495726496,
+              0.460639768728004
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10190912717864627,
+            "lpips": 0.10137608647346497,
+            "bpp": 0.45245726495726496,
+            "quality": 51,
+            "relative_error": 0.003617562305076071,
+            "bracket": [
+              51,
+              52,
+              0.20076190476190564
+            ],
+            "bracket_bpp": [
+              0.45245726495726496,
+              0.460639768728004
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -1.6997339091773256e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10186725794519658,
+            "lpips": 0.1012808308005333,
+            "bpp": 0.4524384112619407,
+            "quality": 51,
+            "relative_error": 0.003659081123231287,
+            "bracket": [
+              51,
+              52,
+              0.20330026912725963
+            ],
+            "bracket_bpp": [
+              0.4524384112619407,
+              0.46061148818501757
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10186725794519658,
+            "lpips": 0.1012808308005333,
+            "bpp": 0.4524384112619407,
+            "quality": 51,
+            "relative_error": 0.003659081123231287,
+            "bracket": [
+              51,
+              52,
+              0.20330026912725963
+            ],
+            "bracket_bpp": [
+              0.4524384112619407,
+              0.46061148818501757
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.4756253713675846e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        29,
+        6
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10186117711366366,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10233338892230977,
+            "lpips": 0.10158949345350266,
+            "bpp": 0.45193250377073907,
+            "quality": 51,
+            "relative_error": 0.004773169410396245,
+            "bracket": [
+              51,
+              52,
+              0.2675655546935618
+            ],
+            "bracket_bpp": [
+              0.45193250377073907,
+              0.4600333081950729
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -2.5344943921368213e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10152523386368932,
+            "lpips": 0.101097472012043,
+            "bpp": 0.45286890397184515,
+            "quality": 51,
+            "relative_error": 0.002711068108687193,
+            "bracket": [
+              51,
+              52,
+              0.14993647148871014
+            ],
+            "bracket_bpp": [
+              0.45286890397184515,
+              0.46107968828557067
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10152523386368932,
+            "lpips": 0.101097472012043,
+            "bpp": 0.45286890397184515,
+            "quality": 51,
+            "relative_error": 0.002711068108687193,
+            "bracket": [
+              51,
+              52,
+              0.14993647148871014
+            ],
+            "bracket_bpp": [
+              0.45286890397184515,
+              0.46107968828557067
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.5254106583716407e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        18,
+        17
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10152523386368932,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10153443979246565,
+            "lpips": 0.10100050270557404,
+            "bpp": 0.4526520864756159,
+            "quality": 51,
+            "relative_error": 0.0031885345174721747,
+            "bracket": [
+              51,
+              52,
+              0.1777716049382725
+            ],
+            "bracket_bpp": [
+              0.4526520864756159,
+              0.46079688285570636
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10153443979246565,
+            "lpips": 0.10100050270557404,
+            "bpp": 0.4526520864756159,
+            "quality": 51,
+            "relative_error": 0.0031885345174721747,
+            "bracket": [
+              51,
+              52,
+              0.1777716049382725
+            ],
+            "bracket_bpp": [
+              0.4526520864756159,
+              0.46079688285570636
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -9.72503966245597e-10
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10149268946019453,
+            "lpips": 0.10114357620477676,
+            "bpp": 0.45310771744595274,
+            "quality": 51,
+            "relative_error": 0.0021851630787211264,
+            "bracket": [
+              51,
+              52,
+              0.1216425269645609
+            ],
+            "bracket_bpp": [
+              0.45310771744595274,
+              0.46126508295625945
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10149268946019453,
+            "lpips": 0.10114357620477676,
+            "bpp": 0.45310771744595274,
+            "quality": 51,
+            "relative_error": 0.0021851630787211264,
+            "bracket": [
+              51,
+              52,
+              0.1216425269645609
+            ],
+            "bracket_bpp": [
+              0.45310771744595274,
+              0.46126508295625945
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.5259140334910057e-09
+        }
+      ]
+    },
+    {
+      "cells": [
+        1,
+        39
+      ],
+      "step": 0.075,
+      "incumbent_lpips": 0.10149268946019453,
+      "accepted": "b_to_a",
+      "proposals": [
+        {
+          "direction": "a_to_b",
+          "shortlist": {
+            "interp_lpips": 0.10195194164533902,
+            "lpips": 0.10169632732868195,
+            "bpp": 0.4531768476621418,
+            "quality": 51,
+            "relative_error": 0.0020329274121520017,
+            "bracket": [
+              51,
+              52,
+              0.11360556844547573
+            ],
+            "bracket_bpp": [
+              0.4531768476621418,
+              0.461302790346908
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": null,
+          "mean_drift": -2.150809641499052e-09
+        },
+        {
+          "direction": "b_to_a",
+          "shortlist": {
+            "interp_lpips": 0.10146065470385365,
+            "lpips": 0.10115262866020203,
+            "bpp": 0.4532302664655606,
+            "quality": 51,
+            "relative_error": 0.0019152907607122237,
+            "bracket": [
+              51,
+              52,
+              0.10811875000000014
+            ],
+            "bracket_bpp": [
+              0.4532302664655606,
+              0.4612745098039216
+            ],
+            "exhaustive": false,
+            "rate_monotonic": null
+          },
+          "exact": {
+            "interp_lpips": 0.10146065470385365,
+            "lpips": 0.10115262866020203,
+            "bpp": 0.4532302664655606,
+            "quality": 51,
+            "relative_error": 0.0019152907607122237,
+            "bracket": [
+              51,
+              52,
+              0.10811875000000014
+            ],
+            "bracket_bpp": [
+              0.4532302664655606,
+              0.4612745098039216
+            ],
+            "exhaustive": true,
+            "rate_monotonic": true
+          },
+          "mean_drift": -2.8608435620469663e-09
+        }
+      ]
+    }
+  ],
+  "accepted": 12,
+  "sr_sha256": "b0bd89808677cf1673aeaa0c9a2666f2b144b52de19284ca2ad077ded34aefd6",
+  "input_sha256": "29b89d36c56527c8df0f096aa6d1904ddcd56ad3ee555b8db22429bbec408ee9"
+}

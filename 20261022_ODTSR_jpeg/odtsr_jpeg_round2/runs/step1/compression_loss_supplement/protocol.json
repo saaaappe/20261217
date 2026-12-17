@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-11T10:42:36.663946+08:00",
+  "source_count": 80,
+  "manifest_sha256": "bd9f8f3b7b3ef7812bf35c3ba0a6ed661e08f19b190c43a53302508c05e52180",
+  "post_metrics_sha256": "d3178b09d6ad326aa0d3d3e8d5407a1b0a023574323eefd2195705fd93f5fa79",
+  "methods": [
+    "S",
+    "predicted_uniform",
+    "controller"
+  ],
+  "metric": "LPIPS-Alex v0.1, standard non-spatial full RGB image in [-1,1]",
+  "pre_backend": "CPU float32; cached normalized GT features, checked against standard LPIPS for each source",
+  "post_backend": "Original Step1 GPU scores, linear interpolation in actual bpp; unchanged",
+  "delta": "Original interpolated post-JPEG LPIPS minus own-method pre-JPEG LPIPS; source equal weights",
+  "note": "Mixed CPU pre/GPU post arithmetic; original teacher audit found CPU/GPU LPIPS differences up to about 0.00044. No claim of backend-identical six-decimal precision."
+}

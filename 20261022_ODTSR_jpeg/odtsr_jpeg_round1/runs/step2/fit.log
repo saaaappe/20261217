@@ -1,0 +1,25 @@
+CV fixed_q budget: MAE=0.105481 {'model': 'budget_mean'}
+CV fixed_q budget_edge: MAE=0.069297 {'model': 'extra_trees', 'min_samples_leaf': 10}
+CV fixed_q budget_structure: MAE=0.058764 {'model': 'extra_trees', 'min_samples_leaf': 10}
+CV fixed_q budget_quant: MAE=0.067267 {'model': 'ridge', 'alpha': 10.0}
+CV fixed_q budget_structure_quant: MAE=0.059173 {'model': 'extra_trees', 'min_samples_leaf': 10}
+CV fixed_q budget_structure_quant_cost: MAE=0.056128 {'model': 'ridge', 'alpha': 10.0}
+CV fixed_q budget_structure_quant_cost_consistency: MAE=0.050965 {'model': 'extra_trees', 'min_samples_leaf': 10}
+PRIMARY by exploration only fixed_q budget_structure_quant_cost_consistency
+CV target_bpp budget: MAE=0.110182 {'model': 'budget_mean'}
+CV target_bpp budget_edge: MAE=0.068462 {'model': 'extra_trees', 'min_samples_leaf': 10}
+CV target_bpp budget_structure: MAE=0.066881 {'model': 'extra_trees', 'min_samples_leaf': 30}
+CV target_bpp budget_quant: MAE=0.062561 {'model': 'ridge', 'alpha': 100.0}
+CV target_bpp budget_structure_quant: MAE=0.062362 {'model': 'ridge', 'alpha': 1.0}
+CV target_bpp budget_structure_quant_cost: MAE=0.061435 {'model': 'ridge', 'alpha': 1.0}
+CV target_bpp budget_structure_quant_cost_consistency: MAE=0.058346 {'model': 'ridge', 'alpha': 100.0}
+PRIMARY by exploration only target_bpp budget_structure_quant_cost_consistency
+FIT/EVALUATION COMPLETE
+                               ablation  n_images      mae  spearman     top_lift
+                                 budget        10 0.099516  0.000000 7.632783e-18
+                            budget_edge        10 0.073417  0.712167 1.024940e-01
+                           budget_quant        10 0.074264  0.709433 1.012250e-01
+                       budget_structure        10 0.069368  0.736357 1.009102e-01
+                 budget_structure_quant        10 0.119395  0.637373 7.840082e-02
+            budget_structure_quant_cost        10 0.088604  0.641878 7.910767e-02
+budget_structure_quant_cost_consistency        10 0.163474  0.638224 8.591774e-02

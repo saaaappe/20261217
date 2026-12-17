@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-11T14:19:56.141777+08:00",
+  "device": "NVIDIA GeForce RTX 4090",
+  "shared_encoder_equal": true,
+  "uniform_initial_head": true,
+  "quant_and_attention_and_budget_gradients": true,
+  "edge_shape": true,
+  "deterministic_eval": true,
+  "dists_identity": true,
+  "models": [
+    {
+      "arm": "cnn_quant",
+      "parameters": 162845,
+      "peak_mib": 40.96728515625,
+      "seconds": 1.4315571784973145
+    },
+    {
+      "arm": "cnn_transformer_quant",
+      "parameters": 197277,
+      "peak_mib": 59.80322265625,
+      "seconds": 0.2868976593017578
+    }
+  ]
+}

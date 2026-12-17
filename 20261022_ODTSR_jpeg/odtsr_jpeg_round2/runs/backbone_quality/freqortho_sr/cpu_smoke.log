@@ -1,0 +1,65 @@
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/odtsr_jpeg_round2/runs/backbone_quality/deps_pisa/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/mnt/hdd0/xjy/odtsr_jpeg_round2/runs/backbone_quality/deps_pisa/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+Traceback (most recent call last):
+  File "<string>", line 30, in <module>
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "test_pisasr.py", line 118, in <module>
+    pisa_sr(args)
+  File "test_pisasr.py", line 18, in pisa_sr
+    model = PiSASR_eval(args)
+            ^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/FreqOrtho-SR/pisasr.py", line 554, in __init__
+    self._load_pretrained_weights(args.pretrained_path)
+  File "/mnt/hdd0/xjy/odtsr_jpeg_round2/backbone_optionals/FreqOrtho-SR/pisasr.py", line 598, in _load_pretrained_weights
+    sd = torch.load(pretrained_path)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 25, in load_cpu
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 1462, in load
+    return _load(
+           ^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 1964, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/_weights_only_unpickler.py", line 512, in load
+    self.append(self.persistent_load(pid))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 1928, in persistent_load
+    typed_storage = load_tensor(
+                    ^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 1900, in load_tensor
+    wrap_storage=restore_location(storage, location),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 693, in default_restore_location
+    result = fn(storage, location)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 631, in _deserialize
+    device = _validate_device(location, backend_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/serialization.py", line 600, in _validate_device
+    raise RuntimeError(
+RuntimeError: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/hdd0/xjy/odtsr_jpeg_round2/runs/backbone_quality/deps_pisa/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/mnt/hdd0/xjy/odtsr_jpeg_round2/runs/backbone_quality/deps_pisa/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+There are 1 images.
+[Tiled VAE]: the input size is tiny and unnecessary to tile.
+[Tiled Latent]: Input size is small, no tiling required.
+[Tiled VAE]: the input size is tiny and unnecessary to tile.
+Inference time: 55.1006 seconds
+Average inference time: 55.1006 seconds
+Traceback (most recent call last):
+  File "/tmp/round2-backbone-check.xmskcQ/check.py", line 39, in <module>
+    print('CPU FP32 output verified')
+        ^^^^^^^^^^^^^^^
+  File "/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/PIL/PngImagePlugin.py", line 854, in verify
+    raise RuntimeError(msg)
+RuntimeError: verify must be called directly after open

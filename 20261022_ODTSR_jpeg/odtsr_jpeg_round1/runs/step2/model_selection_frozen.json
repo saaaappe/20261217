@@ -1,0 +1,592 @@
+{
+  "created_cst": "2026-10-26T13:36:57.852061+08:00",
+  "protocol_sha256": "53235a8ff6cb5f5d21ce5e62789c8d4a6205dced0627ed26471921e1fbaa0f06",
+  "choices": {
+    "fixed_q": {
+      "budget": {
+        "param": {
+          "model": "budget_mean"
+        },
+        "cv_mae": 0.10548149666998805,
+        "columns": [],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_edge": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 10
+        },
+        "cv_mae": 0.06929662128013049,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_structure": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 10
+        },
+        "cv_mae": 0.058764344488523926,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_quant": {
+        "param": {
+          "model": "ridge",
+          "alpha": 10.0
+        },
+        "cv_mae": 0.06726662360312734,
+        "columns": [
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_structure_quant": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 10
+        },
+        "cv_mae": 0.059173221748329854,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_structure_quant_cost": {
+        "param": {
+          "model": "ridge",
+          "alpha": 10.0
+        },
+        "cv_mae": 0.05612823217536928,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high",
+          "c_y_nonzero_fraction",
+          "c_y_category_mean",
+          "c_y_zero_run_mean",
+          "c_y_zrl_per_block",
+          "c_y_trailing_zero_fraction",
+          "c_cb_nonzero_fraction",
+          "c_cb_category_mean",
+          "c_cb_zero_run_mean",
+          "c_cb_zrl_per_block",
+          "c_cb_trailing_zero_fraction",
+          "c_cr_nonzero_fraction",
+          "c_cr_category_mean",
+          "c_cr_zero_run_mean",
+          "c_cr_zrl_per_block",
+          "c_cr_trailing_zero_fraction"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "budget_structure_quant_cost_consistency": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 10
+        },
+        "cv_mae": 0.05096523423332188,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high",
+          "c_y_nonzero_fraction",
+          "c_y_category_mean",
+          "c_y_zero_run_mean",
+          "c_y_zrl_per_block",
+          "c_y_trailing_zero_fraction",
+          "c_cb_nonzero_fraction",
+          "c_cb_category_mean",
+          "c_cb_zero_run_mean",
+          "c_cb_zrl_per_block",
+          "c_cb_trailing_zero_fraction",
+          "c_cr_nonzero_fraction",
+          "c_cr_category_mean",
+          "c_cr_zero_run_mean",
+          "c_cr_zrl_per_block",
+          "c_cr_trailing_zero_fraction",
+          "k_direction_2",
+          "k_magnitude_corr_2",
+          "k_magnitude_ratio_2",
+          "k_direction_4",
+          "k_magnitude_corr_4",
+          "k_magnitude_ratio_4"
+        ],
+        "conditions": [
+          10.0,
+          20.0,
+          30.0,
+          50.0,
+          70.0
+        ]
+      }
+    },
+    "target_bpp": {
+      "budget": {
+        "param": {
+          "model": "budget_mean"
+        },
+        "cv_mae": 0.11018220706374626,
+        "columns": [],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_edge": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 10
+        },
+        "cv_mae": 0.06846218330732663,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_structure": {
+        "param": {
+          "model": "extra_trees",
+          "min_samples_leaf": 30
+        },
+        "cv_mae": 0.06688074851259948,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_quant": {
+        "param": {
+          "model": "ridge",
+          "alpha": 100.0
+        },
+        "cv_mae": 0.06256082927783059,
+        "columns": [
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_structure_quant": {
+        "param": {
+          "model": "ridge",
+          "alpha": 1.0
+        },
+        "cv_mae": 0.06236160565058378,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_structure_quant_cost": {
+        "param": {
+          "model": "ridge",
+          "alpha": 1.0
+        },
+        "cv_mae": 0.061434976812638216,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high",
+          "c_y_nonzero_fraction",
+          "c_y_category_mean",
+          "c_y_zero_run_mean",
+          "c_y_zrl_per_block",
+          "c_y_trailing_zero_fraction",
+          "c_cb_nonzero_fraction",
+          "c_cb_category_mean",
+          "c_cb_zero_run_mean",
+          "c_cb_zrl_per_block",
+          "c_cb_trailing_zero_fraction",
+          "c_cr_nonzero_fraction",
+          "c_cr_category_mean",
+          "c_cr_zero_run_mean",
+          "c_cr_zrl_per_block",
+          "c_cr_trailing_zero_fraction"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      },
+      "budget_structure_quant_cost_consistency": {
+        "param": {
+          "model": "ridge",
+          "alpha": 100.0
+        },
+        "cv_mae": 0.0583455016977845,
+        "columns": [
+          "s_grad_mean",
+          "s_grad_p90",
+          "s_coherence",
+          "s_orientation_entropy",
+          "s_contrast",
+          "s_repeat_max_0",
+          "s_repeat_mean_0",
+          "s_repeat_max_1",
+          "s_repeat_mean_1",
+          "s_dct_logenergy_low",
+          "s_dct_fraction_low",
+          "s_dct_logenergy_mid",
+          "s_dct_fraction_mid",
+          "s_dct_logenergy_high",
+          "s_dct_fraction_high",
+          "s_dct_logenergy_ac",
+          "q_y_log_amplitude",
+          "q_y_zero_energy",
+          "q_y_boundary_mean",
+          "q_y_boundary_near",
+          "q_y_log_mse_low",
+          "q_y_log_mse_mid",
+          "q_y_log_mse_high",
+          "q_cb_log_amplitude",
+          "q_cb_zero_energy",
+          "q_cb_boundary_mean",
+          "q_cb_boundary_near",
+          "q_cb_log_mse_low",
+          "q_cb_log_mse_mid",
+          "q_cb_log_mse_high",
+          "q_cr_log_amplitude",
+          "q_cr_zero_energy",
+          "q_cr_boundary_mean",
+          "q_cr_boundary_near",
+          "q_cr_log_mse_low",
+          "q_cr_log_mse_mid",
+          "q_cr_log_mse_high",
+          "c_y_nonzero_fraction",
+          "c_y_category_mean",
+          "c_y_zero_run_mean",
+          "c_y_zrl_per_block",
+          "c_y_trailing_zero_fraction",
+          "c_cb_nonzero_fraction",
+          "c_cb_category_mean",
+          "c_cb_zero_run_mean",
+          "c_cb_zrl_per_block",
+          "c_cb_trailing_zero_fraction",
+          "c_cr_nonzero_fraction",
+          "c_cr_category_mean",
+          "c_cr_zero_run_mean",
+          "c_cr_zrl_per_block",
+          "c_cr_trailing_zero_fraction",
+          "k_direction_2",
+          "k_magnitude_corr_2",
+          "k_magnitude_ratio_2",
+          "k_direction_4",
+          "k_magnitude_corr_4",
+          "k_magnitude_ratio_4"
+        ],
+        "conditions": [
+          0.4541,
+          1.1334,
+          2.3423
+        ]
+      }
+    }
+  },
+  "primary": {
+    "fixed_q": "budget_structure_quant_cost_consistency",
+    "target_bpp": "budget_structure_quant_cost_consistency"
+  }
+}

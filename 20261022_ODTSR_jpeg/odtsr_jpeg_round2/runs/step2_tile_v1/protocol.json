@@ -1,0 +1,64 @@
+{
+  "dev_ids": [
+    "0152",
+    "0784",
+    "0283",
+    "0516",
+    "0064",
+    "0417",
+    "0361",
+    "0207"
+  ],
+  "split": {
+    "train": 720,
+    "dev": 80
+  },
+  "reserved_test": "sealed",
+  "bpp": [
+    0.4541,
+    1.1334
+  ],
+  "ratios": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "tile_count": "round(ratio * N), endpoints 0/N",
+  "baseline": [
+    "original ODTSR",
+    "bicubic",
+    "full ODTSR + predicted scalar alpha"
+  ],
+  "alpha": "frozen RGB+bpp CNN, mean of the smoothed full alpha map",
+  "jpeg": {
+    "subsampling": 0,
+    "optimize": false,
+    "progressive": false,
+    "pillow": "12.3.0",
+    "libjpeg": "6.2"
+  },
+  "online_q": "exhaustive integer Q 1..100, nearest actual bpp, ties lower Q",
+  "comparison": "interpolated full-image LPIPS Alex v0.1 on common brackets, actual JPEG separately",
+  "cpu_offload": "same layerwise implementation as Step1, vram limit 0; BF16",
+  "tile_latent": 64,
+  "stride_latent": 48,
+  "seed": 42,
+  "cfg": 1.0,
+  "fidelity": 1.0,
+  "prompt": "",
+  "border": "original latent weights, base VAE condition fallback, 16px inward fade after wavelet",
+  "balance": "same global alpha across full and sparse for each source/rate",
+  "timing": "warmup then three paired repeats; decoded LR through JPEG, evaluation excluded",
+  "search": "greedy one tile at a time from full; render, encode and score every candidate",
+  "random_seeds": [
+    20261109,
+    20261110,
+    20261111
+  ],
+  "smoke_endpoint": "exact RGB full and empty; finite partial, exact uncovered RGB, actual calls = K",
+  "controller_sha256": "968d1ac7ac3d288c1e278f04c230b0163a4b76b83e73ba1471c248391fd2f1da",
+  "sr_checkpoint_sha256": "4e3fe40247e239efea106e4bca023df9937f73cf0b6ffa825c858c5a5128e04d",
+  "manifest_sha256": "bd9f8f3b7b3ef7812bf35c3ba0a6ed661e08f19b190c43a53302508c05e52180"
+}

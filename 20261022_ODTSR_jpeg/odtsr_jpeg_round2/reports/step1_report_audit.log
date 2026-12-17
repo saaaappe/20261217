@@ -1,0 +1,214 @@
+/mnt/hdd0/xjy/conda_envs/odtsr_jpeg_round1/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+800 SR PNG integrity, teacher hashes and labels verified
+Checkpoints, 4 evaluations, 160 saved JPEG bytes and sampled CPU inference verified
+{
+  "comparisons": [
+    {
+      "target": 0.4541,
+      "baseline": "B",
+      "n": 80,
+      "gain": 0.06137320844045122,
+      "ci_low": 0.05144840608819748,
+      "ci_high": 0.07137114670616287,
+      "median": 0.07103916568467189,
+      "wins": 72,
+      "losses": 8,
+      "n_strict": 59,
+      "strict_gain": 0.0566985878651425
+    },
+    {
+      "target": 0.4541,
+      "baseline": "S",
+      "n": 80,
+      "gain": 0.022145876642456618,
+      "ci_low": 0.01567344461489516,
+      "ci_high": 0.029087802608266777,
+      "median": 0.016210549844364736,
+      "wins": 61,
+      "losses": 19,
+      "n_strict": 47,
+      "strict_gain": 0.03268935642343886
+    },
+    {
+      "target": 0.4541,
+      "baseline": "fixed",
+      "n": 80,
+      "gain": -0.0030410873474798717,
+      "ci_low": -0.005499538381732917,
+      "ci_high": -0.0004995898469905363,
+      "median": -0.0031007897867627726,
+      "wins": 32,
+      "losses": 48,
+      "n_strict": 59,
+      "strict_gain": -0.004180336150072388
+    },
+    {
+      "target": 0.4541,
+      "baseline": "predicted_uniform",
+      "n": 80,
+      "gain": -0.005896184419320921,
+      "ci_low": -0.008052114669328052,
+      "ci_high": -0.003989212683452625,
+      "median": -0.0038178719536475503,
+      "wins": 17,
+      "losses": 63,
+      "n_strict": 58,
+      "strict_gain": -0.0066896402116479545
+    },
+    {
+      "target": 1.1334,
+      "baseline": "B",
+      "n": 80,
+      "gain": 0.15142626705796847,
+      "ci_low": 0.1343516986912468,
+      "ci_high": 0.1691500556212539,
+      "median": 0.16133235347777186,
+      "wins": 77,
+      "losses": 3,
+      "n_strict": 67,
+      "strict_gain": 0.16303510018693868
+    },
+    {
+      "target": 1.1334,
+      "baseline": "S",
+      "n": 80,
+      "gain": 0.017057938999417425,
+      "ci_low": 0.01207267288712973,
+      "ci_high": 0.0223797388190076,
+      "median": 0.011999375390101166,
+      "wins": 62,
+      "losses": 18,
+      "n_strict": 73,
+      "strict_gain": 0.017462879419326782
+    },
+    {
+      "target": 1.1334,
+      "baseline": "fixed",
+      "n": 80,
+      "gain": 0.0033437243244138757,
+      "ci_low": 0.0009713915923987883,
+      "ci_high": 0.005920060601269941,
+      "median": 0.0010804269073833167,
+      "wins": 46,
+      "losses": 34,
+      "n_strict": 68,
+      "strict_gain": 0.0026415797936565734
+    },
+    {
+      "target": 1.1334,
+      "baseline": "predicted_uniform",
+      "n": 80,
+      "gain": 0.0003925355463739429,
+      "ci_low": -0.0005490419491822537,
+      "ci_high": 0.0014205346179578615,
+      "median": -0.00022250270781278003,
+      "wins": 38,
+      "losses": 42,
+      "n_strict": 66,
+      "strict_gain": 0.0006889502207438151
+    }
+  ],
+  "means": [
+    {
+      "target": 0.4541,
+      "method": "B",
+      "n": 80,
+      "lpips": 0.36159515156976163,
+      "mean_actual_bpp": 0.45400542416822204,
+      "target_match_n": 79
+    },
+    {
+      "target": 0.4541,
+      "method": "S",
+      "n": 80,
+      "lpips": 0.32236781977176704,
+      "mean_actual_bpp": 0.4535856580337483,
+      "target_match_n": 62
+    },
+    {
+      "target": 0.4541,
+      "method": "fixed",
+      "n": 80,
+      "lpips": 0.2971808557818305,
+      "mean_actual_bpp": 0.4545184350702491,
+      "target_match_n": 78
+    },
+    {
+      "target": 0.4541,
+      "method": "predicted_uniform",
+      "n": 80,
+      "lpips": 0.2943257587099895,
+      "mean_actual_bpp": 0.4546967174648671,
+      "target_match_n": 76
+    },
+    {
+      "target": 0.4541,
+      "method": "controller",
+      "n": 80,
+      "lpips": 0.3002219431293104,
+      "mean_actual_bpp": 0.454114359204139,
+      "target_match_n": 68
+    },
+    {
+      "target": 1.1334,
+      "method": "B",
+      "n": 80,
+      "lpips": 0.3610822266758223,
+      "mean_actual_bpp": 1.12841137224972,
+      "target_match_n": 69
+    },
+    {
+      "target": 1.1334,
+      "method": "S",
+      "n": 80,
+      "lpips": 0.22671389861727126,
+      "mean_actual_bpp": 1.132267729880772,
+      "target_match_n": 78
+    },
+    {
+      "target": 1.1334,
+      "method": "fixed",
+      "n": 80,
+      "lpips": 0.2129996839422677,
+      "mean_actual_bpp": 1.13235788747197,
+      "target_match_n": 79
+    },
+    {
+      "target": 1.1334,
+      "method": "predicted_uniform",
+      "n": 80,
+      "lpips": 0.21004849516422777,
+      "mean_actual_bpp": 1.1352470256038054,
+      "target_match_n": 77
+    },
+    {
+      "target": 1.1334,
+      "method": "controller",
+      "n": 80,
+      "lpips": 0.20965595961785383,
+      "mean_actual_bpp": 1.1331163579569261,
+      "target_match_n": 74
+    }
+  ],
+  "worst": {
+    "id": "0622",
+    "target": 0.4541,
+    "baseline": "predicted_uniform",
+    "gain": -0.05990905308735489,
+    "strict": true,
+    "actual_gain": -0.06003457307815552,
+    "controller_bpp": 0.4555852644087938,
+    "baseline_bpp": 0.4567169016366877
+  },
+  "best": {
+    "id": "0776",
+    "target": 0.4541,
+    "baseline": "predicted_uniform",
+    "gain": 0.009480403210305688,
+    "strict": true,
+    "actual_gain": 0.00874820351600647,
+    "controller_bpp": 0.44603758169934643,
+    "baseline_bpp": 0.44873876633986925
+  }
+}
