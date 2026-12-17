@@ -1,0 +1,54 @@
+ODTSR JPEG 增量包｜模型文件放置说明
+整理日期 2026-12-11（北京时间）
+
+先将 20261022_ODTSR_jpeg_round1_round2.zip 解压，再把增量 ZIP 解压到同一个父目录。下列路径均相对于这个公共解压根目录。
+如沿用服务器布局，路径前缀为 /mnt/hdd0/xjy/。模型可直接从同名原路径拷贝。保留大小写及子目录结构。下列缺失权重应只从原服务器或可信的原发布方获取。
+
+一、本次七个 backbone 复现需另传的权重
+
+1. Stable Diffusion 2.1 Base，供 PiSA-SR、FreqOrtho-SR、CODSR、FiDeSR 共用。只传一份。
+   odtsr_jpeg_round2/backbone_optionals/PiSA-SR/preset/models/stable-diffusion-2-1-base/
+     unet/diffusion_pytorch_model.safetensors                      3,463,726,498 B
+     text_encoder/model.safetensors                              1,361,597,018 B
+     vae/diffusion_pytorch_model.safetensors                        334,643,276 B
+   包内已有本地快照的 model_index、scheduler、tokenizer 及各组件配置。
+
+2. Stable Diffusion 3 Medium，供 TSD-SR 使用。
+   odtsr_jpeg_round2/backbone_optionals/TSD-SR/checkpoint/sd3-medium/
+     transformer/diffusion_pytorch_model.safetensors               4,169,981,408 B
+     vae/diffusion_pytorch_model.safetensors                         167,666,654 B
+   按本次固定提示的实现，使用包内预计算的 prompt_embeds.pt 和 pool_embeds.pt，以及已保留的 tsdsr-mse LoRA。当前评估入口只从此底模读取 transformer 和 VAE。
+
+3. ResShift 的 bicubic ×4 四步底模和 VQ 自编码器。
+   odtsr_jpeg_round2/backbone_optionals/ResShift/weights/
+     resshift_bicsrx4_s4.pth                                         477,917,058 B
+     autoencoder_vq_f4.pth                                           221,364,711 B
+
+4. VOSR 2.0 的 1.4B 单步 ×4 权重、Qwen-Image 2D VAE、DINOv2 ViT-L/14。
+   odtsr_jpeg_round2/backbone_optionals/VOSR/preset/ckpts/
+     VOSR2/checkpoints/ema_model.safetensors                       5,576,385,424 B
+     Qwen-Image-vae-2d/diffusion_pytorch_model.safetensors            178,418,892 B
+     torch_cache/checkpoints/dinov2_vitl14_pretrain.pth             1,217,586,395 B
+   包内已有 VOSR2/args.json、2D VAE 配置及 torch_cache/facebookresearch_dinov2_main/ 本地源码。
+   VOSR 需使用上述 2D VAE 文件，单独维护此路径。
+
+5. CODSR 的 RAM Swin-Large 14M 标签生成底模。
+   odtsr_jpeg_round2/backbone_optionals/CODSR/preset/models/ram_swin_large_14m.pth
+   大小 5,625,634,877 B。包内已有本次使用的 DAPE.pth、codsr.pkl 和 bert-base-uncased tokenizer 文件。
+
+以上 11 个文件合计约 22.8 GB。PiSA-SR、FreqOrtho-SR、CODSR、FiDeSR 的专用适配权重、TSD-SR 的 LoRA 和提示词嵌入随本包提供。实验训练的 CNN(II) 与两种 router 权重随本包提供。较早的 CNN(I) 与 scaler 从旧包的 Round 2 目录恢复。
+
+二、重跑 ODTSR 生成或真实跳块时，沿用上次单独上传的模型
+
+   odtsr_jpeg_round1/models/Qwen-Image/
+     完整 Qwen/Qwen-Image 本地 Diffusers 目录，包括 tokenizer、scheduler、transformer（9 个权重分片）、text_encoder（4 个分片）、VAE（1 个权重文件）及其配置和索引。
+   odtsr_jpeg_round1/models/ODTSR/weight.pth
+     2,462,933,718 B
+     SHA-256 4e3fe40247e239efea106e4bca023df9937f73cf0b6ffa825c858c5a5128e04d
+
+两轮共用此 Round 1 模型目录。已有这些文件时直接复用。对已归档的 SR PNG 做 JPEG 复评，可复用生成结果。
+
+三、离线复评的指标权重
+
+运行 LPIPS-Alex v0.1 时需已安装 lpips。若目标机无法联网，复制 alexnet-owt-7be5be79.pth 到所用 Python 用户的 Torch Hub checkpoints 目录。原服务器默认路径是 /home/xjy/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth。
+如需重跑组会材料中 0152 的 LPIPS-VGG 个例，向同一目录复制 vgg16-397923af.pth。若设置了 TORCH_HOME，则对应路径为 <TORCH_HOME>/hub/checkpoints/。

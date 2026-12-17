@@ -1,0 +1,38 @@
+experiment: odtsr_jpeg_round1_step1
+selection:
+  count: 40
+  split_seed: 20261022
+  explore_count: 25
+  holdout_count: 15
+  pilot_ids: [0830, 0802, 0807, 0805, 0806]
+  note: "Selected from LR/GT content only; 0830 smoke output was seen before freezing and is restricted to exploration/pilot."
+model:
+  name: ODTSR
+  base: Qwen/Qwen-Image
+  generator_checkpoint: models/ODTSR/weight.pth
+  scale: 4
+  steps: 1
+  fidelity: 1.0
+  cfg: 1.0
+  prompt: ""
+  negative_prompt: ""
+  seed: 42
+  torch_dtype: bfloat16
+  base_linear_storage: float8_e4m3fn
+  color_alignment: wavelet
+  latent_tile_size: 64
+  latent_tile_stride: 48
+  device: physical_cuda_1
+  memory_mode: layerwise_cpu_offload
+jpeg:
+  observation_qualities: [10, 20, 30, 50, 70]
+  pilot_scan_qualities: [1, 100]
+  pilot_scan_inclusive_integer_range: true
+  subsampling: 0
+  optimize: false
+  progressive: false
+  bpp_includes_file_header: true
+metrics:
+  primary: lpips_alex_v0.1
+  patch_size_hr: 256
+  patch_stride_hr: 256

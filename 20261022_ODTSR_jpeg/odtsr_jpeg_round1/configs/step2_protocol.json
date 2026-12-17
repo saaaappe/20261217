@@ -1,0 +1,86 @@
+{
+  "created_cst": "2026-10-26T13:32:46.144666+08:00",
+  "seed": 20261026,
+  "stage": "predictive feasibility, not diffusion retraining",
+  "inputs": "LR-derived bicubic and native LR; known fixed Q or target bpp only",
+  "forbidden_predictors": [
+    "GT",
+    "SR",
+    "q_s",
+    "bpp_s",
+    "category",
+    "image_id",
+    "u_pre",
+    "d_comp",
+    "LPIPS"
+  ],
+  "split": "original 25 explore / 15 holdout; five GroupKFold folds by source image",
+  "holdout_caveat": "Step1 aggregate holdout results were already reported; this is an existing diagnostic holdout, not a new externally blind dataset.",
+  "grid": "256x256 HR, stride 256, complete tiles only; origin matches JPEG 8x8 grid",
+  "target_label": "Step1 strict matched whole-image rate U_post, then crop; no patch bpp claim",
+  "target_quantization_proxy": "B-only Q=1..100 scan nearest target (tie lower Q). Never use S-derived Q as a feature.",
+  "fixed_q": [
+    10,
+    20,
+    30,
+    50,
+    70
+  ],
+  "fixed_q_label": "LPIPS(J_Q(B)_patch,GT_patch)-LPIPS(J_Q(S)_patch,GT_patch); unequal rates allowed, mechanism experiment only",
+  "features": {
+    "structure": "gradient mean/p90, structure tensor coherence, orientation entropy, native-LR gradient autocorrelation lags 2..16, log DCT band energy and fractions",
+    "quant": "Y/Cb/Cr orthonormal float DCT of Pillow YCbCr B; actual Pillow luminance/chroma tables; normalized amplitude, zeroed AC energy, boundary distance, band quantization MSE",
+    "cost": "quantized AC nonzero fraction, mean amplitude category, symbol/run counts, trailing zero fraction; proxies, not measured bits",
+    "consistency": "gradient direction agreement and magnitude correlation between B and B resized down by 2 or 4 and back"
+  },
+  "ablations": [
+    "budget",
+    "budget_edge",
+    "budget_structure",
+    "budget_quant",
+    "budget_structure_quant",
+    "budget_structure_quant_cost",
+    "budget_structure_quant_cost_consistency"
+  ],
+  "models": {
+    "ridge_alpha": [
+      1.0,
+      10.0,
+      100.0
+    ],
+    "extra_trees": {
+      "n_estimators": 160,
+      "max_depth": 8,
+      "min_samples_leaf": [
+        10,
+        30
+      ],
+      "max_features": 0.8
+    }
+  },
+  "budget_features": "one-hot known condition; feature interactions with centered log budget",
+  "weighting": "equal source-image/condition weight in training and metrics",
+  "selection": "target: out-of-fold equal-image MAE at lowest bpp; fixed Q: equal-image-condition MAE across five Q; pick hyperparameters and primary ablation using exploration only",
+  "evaluation": [
+    "image-balanced MAE",
+    "within-image Spearman (constant prediction=0)",
+    "top 25% selected U_post and gain over image mean; fractional ties",
+    "top 25% positive fraction",
+    "paired image bootstrap CI versus budget and edge"
+  ],
+  "bootstrap": {
+    "unit": "source image",
+    "replicates": 2000,
+    "seed": 20261026
+  },
+  "visual_selection": "all holdout low-rate images; plus five original pilot images, marked exploration; no outcome-based showcase choice",
+  "code_validation": "DCT roundtrip, JPEG qtable validity, constant patch finite features, B-only Q lookup versus independent scan, split disjointness and feature allowlists",
+  "source_sha256": {
+    "configs/manifest.csv": "c95815243450e1bfc53aaf4db5086a790854e78163edc85987a86ef40a3944f5",
+    "configs/jpeg_targets.json": "30daaebf7b21549650bd783344e7ada24f5a5ae56a97abbbf8653e80a3665502",
+    "runs/main/patch_metrics.csv": "007c69c3433914e1bd51c96486abaa6f2d5278b200493410e02114287e4af57f",
+    "runs/main/jpeg_scan.csv": "d2081bef1ad9e4bc0c3ed65cabede72aa2ccf6e92a2e6c8185d6cf99674e53d5",
+    "scripts/step2_prepare.py": "3f03d9d77767288862aec366b8c36273138803a8f9f034cb66c64879bbb21e07",
+    "scripts/step2_fit.py": "ba2f81f6cb918b0a3759e90d87a0a8ee1d566aa793d9bad9d35e430ba6bb54b9"
+  }
+}

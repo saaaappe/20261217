@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "created": "2026-11-06T18:28:35.930470+08:00",
+  "seed": 20261106,
+  "train": 720,
+  "dev": 80,
+  "test": "No DIV2K validation images used; 60 reserved round1 images remain unopened.",
+  "scope": "LR-only budget-conditioned regional OUTPUT blending controller; frozen ODTSR.",
+  "targets_bpp": [
+    0.4541,
+    1.1334
+  ],
+  "alphas": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "grid_hr": 256,
+  "smooth_sigma_hr": 16,
+  "smooth_mode": "nearest",
+  "smooth_truncate": 3,
+  "teacher": "Five uniform-alpha whole-image JPEG curves; spatial LPIPS cost per 256px cell, linearly interpolated between real bpp brackets. No extrapolation; exclude source-rate when any action has no bracket. This is an independent-region surrogate, not a joint regional oracle.",
+  "inference": "LR RGB and target bpp only. Softmax expectation gives alpha in [0,1]. Repeat grid and Gaussian smooth; Y=round(B+alpha*(S-B)).",
+  "loss": "Area-weighted soft-target cross entropy (cost temperature .02) + .01 TV(alpha)",
+  "optimizer": "AdamW lr=.0002 weight_decay=.0001, grad_accum=8, clip=1, cosine decay",
+  "epochs": 30,
+  "validate_every": 10,
+  "checkpoint_selection": "Mean full-image actual-JPEG LPIPS interpolated in bpp over dev, equal weighting of budgets and sources; unbracketed outputs assigned score 1.0 and reported. Primary scientific comparisons additionally require common feasible sets.",
+  "baselines": [
+    "B",
+    "S",
+    "fixed .5 low/.75 mid from round1",
+    "per-image spatial-mean predicted alpha"
+  ],
+  "jpeg": {
+    "subsampling": 0,
+    "optimize": false,
+    "progressive": false,
+    "pillow": "12.3.0",
+    "libjpeg": "6.2"
+  },
+  "sr": {
+    "seed": 42,
+    "cfg": 1,
+    "fidelity": 1,
+    "align": "wavelet",
+    "tile_latent": 64,
+    "stride_latent": 48,
+    "mode": "existing layer-wise CPU offload"
+  },
+  "archive_sha256": {
+    "DIV2K_train_HR.zip": "9d0b9c463f6e35b6c62cc6a930ee2224f670b34c1df841a57670f9acf0f6c335",
+    "DIV2K_train_LR_bicubic_X4.zip": "f006b837f4eb52b82909aa01478e6d6d199eefce932179491d0c9dbb706dde3a"
+  },
+  "manifest_sha256": "bd9f8f3b7b3ef7812bf35c3ba0a6ed661e08f19b190c43a53302508c05e52180",
+  "generator_checkpoint_sha256": "4e3fe40247e239efea106e4bca023df9937f73cf0b6ffa825c858c5a5128e04d"
+}

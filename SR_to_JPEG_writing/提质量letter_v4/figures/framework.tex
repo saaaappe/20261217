@@ -1,0 +1,82 @@
+% !TeX root = ../main.tex
+% The branches have the same block layout but separate parameters.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=1pt,
+ every node/.style={font=\rmfamily\fontsize{8}{8.9}\selectfont,text=ink,inner sep=1pt},
+ box/.style={draw=diagramBlue!52!ink,rounded corners=1.4pt,align=center,fill=diagramBlue,minimum height=17pt,minimum width=49pt,line width=.6pt},
+ weight/.style={box,fill=orange!14,draw=orange!70!black},
+ op/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=12pt,line width=.75pt,font=\large},
+ arrow/.style={draw=ink,line width=.67pt,-{Stealth[length=3.8pt,width=3.5pt]}},
+ link/.style={draw=ink,line width=.6pt,-{Stealth[length=3pt,width=3pt]}},
+ pic/.style={inner sep=0pt},
+ title/.style={font=\rmfamily\bfseries\fontsize{8.1}{9.0}\selectfont},
+ block/.style={box,minimum width=24.4pt,minimum height=19pt,inner sep=.45pt,font=\rmfamily\fontsize{7.2}{8}\selectfont},
+ key/.style={box,draw=muted!65,fill=ink!2,minimum height=25pt}]
+% Image path and residual blending
+\node[pic] (X) at (18,151){\includegraphics[width=36pt]{figures/overview-lr.png}};
+\node[below=1pt] at (X.south){LR $X$};
+\node[box] (bic) at (79,165){Bicubic $\times 4$};
+\node[box] (sr) at (79,137){Frozen SR};
+\draw[arrow] (X.east)--(45,151)|-(bic.west);
+\draw[arrow] (45,151)|-(sr.west);
+\fill[ink] (45,151) circle(1pt);
+\node[pic] (B) at (132,165){\includegraphics[width=31pt]{figures/overview-bicubic.png}};
+\node[pic] (S) at (132,137){\includegraphics[width=31pt]{figures/overview-sr.png}};
+\draw[arrow] (bic)--(B);
+\draw[arrow] (sr)--(S);
+\fill[orange!6,rounded corners=2pt] (173,121) rectangle (341,177);
+\node[title] at (256,172){Residual blending};
+\node[op] (sub) at (190,137){$-$};
+\node[op,draw=none,font=\LARGE,inner sep=-2.4pt] (prod) at (251,137){$\odot$};
+\node[op] (sum) at (300,137){$+$};
+\node[weight,minimum width=21pt] (clip) at (325,137){$\mathcal Q_8$};
+\draw[arrow] (B.east)--node[above,pos=.14]{$B$}(300,165)--(sum.north);
+\draw[arrow] (190,165)--(sub.north);
+\fill[ink] (190,165) circle(1.05pt);
+\draw[arrow] (S.east)--node[above]{$S$}(sub.west);
+\draw[arrow] (sub)--node[above]{$S-B$}(prod);
+\draw[arrow] (prod)--(sum);
+\draw[arrow] (sum)--(clip);
+\node[box,minimum height=24pt,minimum width=45pt] (jpeg) at (397,137){JPEG\\at rate $r$};
+\node[pic] (out) at (452,137){\includegraphics[width=37pt]{figures/overview-decoded.png}};
+\node[above=2pt] at (out.north){Decoded image};
+\draw[arrow] (clip)--node[above]{$Y$}(jpeg);
+\draw[arrow] (jpeg)--(out);
+% Inputs shared by the two networks
+\node[box,minimum width=74pt,minimum height=73pt,fill=ink!3,draw=muted] at (37.5,71) {};
+\node[title] at (37.5,100){12 input channels};
+\node at (37.5,87){RGB of $X$ (3)};
+\node at (37.5,76){$\log r$ (1)};
+\node[align=center] at (37.5,61){Quantisation of $B$\\at rate $r$ (8)};
+\draw[rulegray] (5,46)--(70,46);
+\node at (37.5,40.5){Pad to 64-pixel grid};
+% Blocks 1--6 form the encoder. Block 7 and the output convolution form the head.
+\foreach \y/\id/\tint/\background in {83/I/diagramBlue/diagramBlueBackground,45/II/diagramPurple/diagramPurpleBackground}{
+ \fill[\background,rounded corners=2pt] (83,\y-13.5) rectangle (354,\y+13.5);
+ \draw[arrow] (74.8,\y)--(84.5,\y);
+ \node[title,anchor=west] at (86,\y){CNN(\id)};
+ \foreach \i [evaluate=\i as \prev using int(\i-1)] in {1,...,7}{
+   \node[block,draw=\tint!52!ink,fill=\tint] (e\id\i) at (134+29.4*\prev,\y){Block \i};
+   \ifnum\i>1 \draw[link] (e\id\prev.east)--(e\id\i.west); \fi
+ }
+ \node[block,minimum width=23pt,draw=\tint!52!ink,fill=\tint] (l\id) at (340,\y){$1\times 1$\\conv};
+ \draw[link] (e\id7.east)--(l\id.west);
+}
+\node[title] at (207.5,104){Encoder blocks};
+\node[title] at (325,104){Prediction head};
+\node[box,minimum width=52pt,minimum height=23pt] (mean) at (390,83){Softmax\\$u_i=\sum_j a_j p_{ij}$};
+\node[weight,minimum width=50pt,minimum height=23pt] (proj) at (390,45){Projection\\Eq.~\eqref{eq:projection}};
+\draw[arrow] (lI)--(mean);
+\draw[arrow] (lII)--node[above=1pt]{$z_i$}(proj);
+\draw[arrow] (mean.south)--node[right=1pt]{$\mu=\sum_i w_i u_i$}(proj.north);
+\node[weight,minimum width=54pt,minimum height=23pt] (smooth) at (452,45){Expand, crop\\and smooth};
+\draw[arrow] (proj)--node[above=1pt]{$\alpha$}(smooth);
+\node[pic] (map) at (452,85){\includegraphics[width=43pt]{figures/overview-map.png}};
+\draw[arrow] (smooth)--(map);
+\draw[arrow,draw=orange!70!black,line width=.95pt] (map.north)--(452,111.5)-|(prod.south);
+\node[above=0pt] at (336,111.5){Strength map $A$};
+% Block definitions
+\node[key,minimum width=202pt] at (185,12.5){\textbf{Blocks 1--6}\\$3\times3$ conv (stride 2) $\to$ GroupNorm (8 groups) $\to$ SiLU};
+\node[key,minimum width=98pt] at (344,12.5){\textbf{Block 7}\\$3\times3$ conv $\to$ SiLU};
+\end{tikzpicture}%
+}%
