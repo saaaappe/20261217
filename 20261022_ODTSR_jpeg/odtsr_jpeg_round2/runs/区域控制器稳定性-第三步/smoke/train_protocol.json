@@ -1,0 +1,24 @@
+{
+  "seed": 20261130,
+  "teacher_labels_sha256": "9cd1ddfbf49881d6fbf419aeecc12a5fdf9adc8d2c057991f7ca11af02c5d162",
+  "teacher_protocol_sha256": "5c78b0013fd8571b3b65b1224267ff0b5c12a8da679e23cdc9db89b2617a5987",
+  "script_sha256": "b3e70b2a8cbd4cb0a5838f8669c20bcae2f435476f888a582502072d6a83343f",
+  "checkpoint_sha256": "ab0697a286d193dda565e59cc0725f2ae5f72d29ae7e7d8a5cc89350b6073b7a",
+  "scaler_sha256": "eab1c136b741002ba5a3de47fc3f77b764f860003ae9d8c67c20a253bb5ad65a",
+  "source_count": 1,
+  "rates": [
+    0.4541,
+    0.65,
+    0.92,
+    1.1334
+  ],
+  "snapshots": [
+    1,
+    2
+  ],
+  "head_epochs": 1,
+  "grad_accumulate": 8,
+  "optimizer": "AdamW 1e-4 weight decay; head 3e-4 then 1e-4, last two encoder blocks 2e-5",
+  "loss": "Huber beta=0.05 on alpha; fixed pixel areas weighted by transfer confidence; source weight 0.5+clip(gain/0.001,0,3)",
+  "criterion": "Maximize minimum four-budget dev mean gain, tie break on mean absolute interpolated JPEG LPIPS"
+}
