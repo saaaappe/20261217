@@ -1,0 +1,95 @@
+diff --git a/pisasr.py b/pisasr.py
+index 0063959..8453273 100644
+--- a/pisasr.py
++++ b/pisasr.py
+@@ -520,8 +520,8 @@ class PiSASR_eval(nn.Module):
+     def _predict_with_tiling(self, encoded_control, prompt_embeds, default, tile_size, tile_overlap):
+         """Predict on the latent with tiling."""
+         _, _, h, w = encoded_control.size()
+-        tile_weights = self._gaussian_weights(tile_size, tile_size, 1)
+         tile_size = min(tile_size, min(h, w))
++        tile_weights = self._gaussian_weights(tile_size, tile_size, 1)
+         grid_rows = 0
+         cur_x = 0
+         while cur_x < encoded_control.size(-1):
+@@ -631,4 +631,4 @@ class PiSASR_eval(nn.Module):
+             decoder.original_forward = decoder.forward
+ 
+         encoder.forward = VAEHook(encoder, encoder_tile_size, is_decoder=False, fast_decoder=fast_decoder, fast_encoder=fast_encoder, color_fix=color_fix, to_gpu=vae_to_gpu)
+-        decoder.forward = VAEHook(decoder, decoder_tile_size, is_decoder=True, fast_decoder=fast_decoder, fast_encoder=fast_encoder, color_fix=color_fix, to_gpu=vae_to_gpu)
+\ No newline at end of file
++        decoder.forward = VAEHook(decoder, decoder_tile_size, is_decoder=True, fast_decoder=fast_decoder, fast_encoder=fast_encoder, color_fix=color_fix, to_gpu=vae_to_gpu)
+diff --git a/test_pisasr.py b/test_pisasr.py
+index 3c15480..5a22411 100644
+--- a/test_pisasr.py
++++ b/test_pisasr.py
+@@ -1,7 +1,7 @@
+ import os
+ import argparse
+ import numpy as np
+-from PIL import Image
++from PIL import Image, ImageChops
+ import torch
+ from torchvision import transforms
+ import torchvision.transforms.functional as F
+@@ -27,8 +27,19 @@ def pisa_sr(args):
+     os.makedirs(args.output_dir, exist_ok=True)
+     print(f'There are {len(image_names)} images.')
+ 
++    existing = []
++    if args.resume_existing:
++        for name in image_names:
++            output = os.path.join(args.output_dir, os.path.basename(name))
++            if not os.path.isfile(output):
++                break
++            with Image.open(output) as saved:
++                saved.verify()
++            existing.append(name)
++        print(f"Replaying the CUDA noise sequence for {len(existing)} cached outputs.")
++
+     time_records = []
+-    for image_name in image_names:
++    for index, image_name in enumerate(image_names):
+         # Ensure the input image is a multiple of 8
+         input_image = Image.open(image_name).convert('RGB')
+         ori_width, ori_height = input_image.size
+@@ -45,6 +56,14 @@ def pisa_sr(args):
+         new_height = input_image.height - input_image.height % 8
+         input_image = input_image.resize((new_width, new_height), Image.LANCZOS)
+         bname = os.path.basename(image_name)
++        output = os.path.join(args.output_dir, bname)
++
++        if index < len(existing) - 1:
++            # Forward draws one posterior sample from this CUDA tensor shape.
++            scale = 2 ** (len(model.vae.config.block_out_channels) - 1)
++            torch.randn((1, model.vae.config.latent_channels, new_height // scale, new_width // scale),
++                        device=model.device, dtype=model.weight_dtype)
++            continue
+ 
+         # Get caption (you can add the text prompt here)
+         validation_prompt = ''
+@@ -68,7 +87,15 @@ def pisa_sr(args):
+ 
+         if resize_flag:
+             output_pil = output_pil.resize((int(args.upscale * ori_width), int(args.upscale * ori_height)))
+-        output_pil.save(os.path.join(args.output_dir, bname))
++        if index == len(existing) - 1:
++            with Image.open(output) as saved:
++                if ImageChops.difference(saved.convert("RGB"), output_pil).getbbox() is not None:
++                    raise RuntimeError(f"CUDA noise replay changed the cached PiSA-SR output for {bname}")
++            print(f"Verified pixel-identical resume at {bname}.")
++            continue
++        temp = output + ".tmp"
++        output_pil.save(temp, format="PNG")
++        os.replace(temp, output)
+ 
+     # Calculate the average inference time, excluding the first few for stabilization
+     if len(time_records) > 3:
+@@ -96,6 +123,7 @@ if __name__ == "__main__":
+     parser.add_argument("--latent_tiled_overlap", type=int, default=32) 
+     parser.add_argument("--mixed_precision", type=str, default="fp16")
+     parser.add_argument("--default",  action="store_true", help="use default or adjustale setting?") 
++    parser.add_argument("--resume_existing", action="store_true", help="Resume from a contiguous prefix of saved PNGs")
+ 
+     args = parser.parse_args()
+ 

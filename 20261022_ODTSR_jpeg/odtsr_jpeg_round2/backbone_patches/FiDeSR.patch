@@ -1,0 +1,89 @@
+diff --git a/fidesr.py b/fidesr.py
+index e4ff6a4..ae893b8 100644
+--- a/fidesr.py
++++ b/fidesr.py
+@@ -472,7 +472,7 @@ class FiDeSR_eval(nn.Module):
+ 
+     def _load_pretrained_weights(self, pretrained_path):
+         """Load pretrained weights and initialize LoRA adapters."""
+-        sd = torch.load(pretrained_path)
++        sd = torch.load(pretrained_path, map_location="cpu", weights_only=True)
+         self._load_and_save_ckpt_from_state_dict(sd)
+ 
+     def _load_and_save_ckpt_from_state_dict(self, sd):
+@@ -624,8 +624,8 @@ class FiDeSR_eval(nn.Module):
+     def _predict_with_tiling(self, encoded_control, prompt_embeds, tile_size, tile_overlap):
+         """Predict on the latent with tiling."""
+         _, _, h, w = encoded_control.size()
+-        tile_weights = self._gaussian_weights(tile_size, tile_size, 1)
+         tile_size = min(tile_size, min(h, w))
++        tile_weights = self._gaussian_weights(tile_size, tile_size, 1)
+         grid_rows = 0
+         cur_x = 0
+         while cur_x < encoded_control.size(-1):
+diff --git a/test_fidesr.py b/test_fidesr.py
+index a091773..5f736d6 100644
+--- a/test_fidesr.py
++++ b/test_fidesr.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+ import os
++from pathlib import Path
+ import argparse
+ import numpy as np
+ from PIL import Image
+@@ -31,7 +32,18 @@ def fidesr_test(args):
+     print(f'There are {len(image_names)} images.')
+ 
+     time_records = []
+-    for image_name in image_names:
++    for index, image_name in enumerate(image_names):
++        output_path = Path(args.output_dir) / Path(image_name).name
++        if args.resume_existing:
++            with Image.open(image_name) as source:
++                expected_size = (source.width * args.upscale, source.height * args.upscale)
++            if output_path.exists():
++                with Image.open(output_path) as saved:
++                    if saved.size != expected_size:
++                        raise ValueError(f"Cached SR {output_path} has invalid dimensions {saved.size}")
++                    saved.verify()
++                continue
++            torch.manual_seed(args.seed + index)
+         # Ensure the input image is a multiple of 8
+         input_image = Image.open(image_name).convert('RGB')
+         ori_width, ori_height = input_image.size
+@@ -60,6 +72,8 @@ def fidesr_test(args):
+         print(f"Inference time: {inference_time:.4f} seconds")
+         time_records.append(inference_time)
+ 
++        if not torch.isfinite(output_image).all():
++            raise ValueError(f"Non-finite SR pixels for {image_name}")
+         output_image = output_image * 0.5 + 0.5
+         output_image = torch.clip(output_image, 0, 1)
+         output_pil = transforms.ToPILImage()(output_image[0].cpu())
+@@ -71,13 +85,15 @@ def fidesr_test(args):
+ 
+         if resize_flag:
+             output_pil = output_pil.resize((int(args.upscale * ori_width), int(args.upscale * ori_height)))
+-        output_pil.save(os.path.join(args.output_dir, bname))
++        temp_path = output_path.with_suffix(".tmp")
++        output_pil.save(temp_path, format="PNG")
++        temp_path.replace(output_path)
+ 
+     # Calculate the average inference time, excluding the first few for stabilization
+     if len(time_records) > 3:
+         average_time = np.mean(time_records[3:])
+     else:
+-        average_time = np.mean(time_records)
++        average_time = np.mean(time_records) if time_records else 0.0
+     print(f"Average inference time: {average_time:.4f} seconds")
+ 
+ 
+@@ -118,6 +134,7 @@ if __name__ == "__main__":
+     parser.add_argument("--lrrb_growth", type=int, default=32)
+     parser.add_argument("--lrrb_res_sc", type=float, default=0.2)
+ 
++    parser.add_argument("--resume_existing", action="store_true")
+     args = parser.parse_args()
+ 
+     # Call the processing function
